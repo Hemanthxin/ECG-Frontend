@@ -7,6 +7,8 @@ export default function UserInfo() {
   const navigate = useNavigate();
   const { user, setUser } = useUser();
 
+  const [error, setError] = useState("");
+
   const [formData, setFormData] = useState({
     full_name: "",
     age: "",
@@ -27,9 +29,10 @@ export default function UserInfo() {
   const handleSubmit = async (e) => {
 
     e.preventDefault();
+    setError("");
 
     if (!user) {
-      alert("User session expired. Please login again.");
+      setError("Your session has expired. Please sign in again.");
       return;
     }
 
@@ -85,82 +88,54 @@ export default function UserInfo() {
     } catch (error) {
 
       console.error(error);
-      alert(error.message);
+      setError(error.message);
 
     }
   };
 
   return (
+    <div className="auth auth-single">
+      <main className="auth-main">
+        <div className="panel auth-box" style={{ padding: 28, maxWidth: 440 }}>
+          <div className="logo-plate">
+            <img src="/cropped-cropped-IIHMR-Logo-03.png" alt="IIHMR Bangalore" />
+          </div>
+          <h1 className="auth-title">Complete your profile</h1>
+          <p className="muted" style={{ marginBottom: 24 }}>We need these details before you can start.</p>
 
-    <div className="flex items-center justify-center h-screen bg-gray-50">
+          {error && <div className="alert alert-error" role="alert" style={{ marginBottom: 16 }}>{error}</div>}
 
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white p-8 rounded-xl shadow-md w-96"
-      >
+          <form onSubmit={handleSubmit} className="form">
+            <div className="field">
+              <label className="label" htmlFor="full_name">Full name</label>
+              <input id="full_name" className="input" type="text" name="full_name" autoComplete="name" required onChange={handleChange} />
+            </div>
 
-        <h2 className="text-2xl font-bold mb-6 text-gray-800">
-          Complete Your Profile
-        </h2>
+            <div className="form-grid">
+              <div className="field">
+                <label className="label" htmlFor="age">Age</label>
+                <input id="age" className="input" type="number" name="age" required onChange={handleChange} />
+              </div>
+              <div className="field">
+                <label className="label" htmlFor="gender">Gender</label>
+                <select id="gender" className="input" name="gender" required onChange={handleChange}>
+                  <option value="">Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
 
-        <div className="space-y-4">
+            <div className="field">
+              <label className="label" htmlFor="phone">Phone number</label>
+              <input id="phone" className="input" type="tel" name="phone" autoComplete="tel" required onChange={handleChange} />
+            </div>
 
-          {/* Full Name */}
-          <input
-            type="text"
-            name="full_name"
-            placeholder="Full Name"
-            required
-            onChange={handleChange}
-            className="w-full border p-2.5 rounded-lg outline-none focus:ring-2 focus:ring-green-600"
-          />
-
-          {/* Age */}
-          <input
-            type="number"
-            name="age"
-            placeholder="Age"
-            required
-            onChange={handleChange}
-            className="w-full border p-2.5 rounded-lg outline-none focus:ring-2 focus:ring-green-600"
-          />
-
-          {/* Gender */}
-          <select
-            name="gender"
-            required
-            onChange={handleChange}
-            className="w-full border p-2.5 rounded-lg outline-none focus:ring-2 focus:ring-green-600"
-          >
-            <option value="">Select Gender</option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-            <option value="Other">Other</option>
-          </select>
-
-          {/* Phone */}
-          <input
-            type="tel"
-            name="phone"
-            placeholder="Phone Number"
-            required
-            onChange={handleChange}
-            className="w-full border p-2.5 rounded-lg outline-none focus:ring-2 focus:ring-green-600"
-          />
-
+            <button type="submit" className="btn btn-primary btn-lg btn-block">Save and continue</button>
+          </form>
         </div>
-
-        <button
-          type="submit"
-          className="w-full text-white py-3 rounded-lg mt-6 font-medium"
-          style={{ backgroundColor: "#047857" }}
-        >
-          Next
-        </button>
-
-      </form>
-
+      </main>
     </div>
-
   );
 }

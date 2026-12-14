@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp, Mail, MessageCircle, FileText, Search, Check, Phone } from 'lucide-react';
-import { useTheme }    from '../pages/Themecontext';
+import { ChevronDown, ChevronUp, ChevronRight, Search } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { useResponsive } from '../hooks/useresponsive';
 
 const faqs = [
   { q:'What image formats are supported for ECG upload?', a:'PNG, JPG, JPEG, and BMP are all supported. For best results, use a high-resolution scan (≥300 DPI) with good contrast and no glare.' },
@@ -15,27 +13,21 @@ const faqs = [
   { q:'How do I interpret the Dice score?', a:'The Dice score measures segmentation accuracy. A score of 0.95+ is excellent.' },
 ];
 
-function FAQItem({ q, a, T }) {
+function FAQItem({ q, a }) {
   const [open, setOpen] = useState(false);
   return (
-    <div style={{ border:`1px solid ${open?T.accent+'66':T.cardBorder}`, borderRadius:12, overflow:'hidden', transition:'all 0.15s' }}>
-      <button onClick={()=>setOpen(!open)} style={{ width:'100%', display:'flex', justifyContent:'space-between', alignItems:'center', padding:'14px 18px', textAlign:'left', background:T.cardBg, border:'none', cursor:'pointer' }}>
-        <span style={{ fontSize:13, fontWeight:500, color:open?T.accent:T.textPrimary, flex:1, marginRight:12 }}>{q}</span>
-        {open?<ChevronUp size={16} color={T.accent}/>:<ChevronDown size={16} color={T.textMuted}/>}
+    <div>
+      <button type="button" className="row row-button" aria-expanded={open} onClick={()=>setOpen(!open)}>
+        <span className="row-main row-title">{q}</span>
+        {open ? <ChevronUp size={16} aria-hidden="true"/> : <ChevronDown size={16} aria-hidden="true"/>}
       </button>
-      {open && (
-        <div style={{ padding:'12px 18px 16px', background:`${T.accent}08`, borderTop:`1px solid ${T.accent}22` }}>
-          <p style={{ fontSize:13, color:T.textSecondary, lineHeight:1.7 }}>{a}</p>
-        </div>
-      )}
+      {open && <p className="secondary" style={{ padding:'0 20px 16px', maxWidth:'70ch' }}>{a}</p>}
     </div>
   );
 }
 
 export default function HelpSupport() {
-  const { theme: T } = useTheme();
   const { t }        = useLanguage();
-  const { isMobile, isTablet } = useResponsive();
   
   const [name,    setName]    = useState('');
   const [email,   setEmail]   = useState('');
@@ -57,81 +49,88 @@ export default function HelpSupport() {
     setTimeout(() => setSent(false), 4000);
   };
 
-  const card = { background:T.cardBg, border:`1px solid ${T.cardBorder}`, borderRadius:18, boxShadow:T.cardShadow };
-  const inp  = { width:'100%', border:`1px solid ${T.inputBorder}`, background:T.inputBg, color:T.inputText, padding:'10px 12px', borderRadius:12, fontSize:13, outline:'none', boxSizing:'border-box' };
-  const lbl  = { display:'block', fontSize:11, fontWeight:700, color:T.textMuted, textTransform:'uppercase', letterSpacing:1, marginBottom:6 };
-  
-  const pagePadding = isMobile ? '20px 16px' : isTablet ? '24px 20px' : '32px 40px';
+  const contacts = [
+    { label: t('help_docs'),       sub: t('help_docs_sub'), action: () => window.open('/documentation.pdf', '_blank') },
+    { label: t('help_chat'),       sub: t('help_chat_sub'), action: () => window.open('https://wa.me/918884774504', '_blank') },
+    { label: t('help_email'), sub: 'admire@ihmr.ai',   action: () => window.location.href = 'mailto:admire@ihmr.ai' },
+  ];
 
   return (
-    <div style={{ padding: pagePadding, background:T.pageBg, minHeight:'100%' }}>
-      <div style={{ marginBottom:24 }}>
-        <h1 style={{ fontSize:22, fontWeight:700, color:T.textPrimary, marginBottom:4 }}>{t('help_title')}</h1>
-        <p style={{ fontSize:13, color:T.textMuted }}>{t('help_sub')}</p>
+    <div className="page">
+      <div className="page-head">
+        <div>
+          <h1 className="page-title">{t('help_title')}</h1>
+          <p className="page-sub">{t('help_sub')}</p>
+        </div>
       </div>
 
-      <div style={{ display:'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3,1fr)', gap:14, marginBottom:24 }}>
-        {[
-          { icon: FileText, label: t('help_docs'), sub: t('help_docs_sub'), color: '#2563eb', action: () => window.open('/documentation.pdf', '_blank') },
-          { icon: MessageCircle, label: t('help_chat'), sub: t('help_chat_sub'), color: '#0d9488', action: () => window.open('https://wa.me/918884774504', '_blank') },
-          { icon: Mail, label: t('help_email_card'), sub: 'admire@ihmr.ai', color: '#7c3aed', action: () => window.location.href = 'mailto:admire@ihmr.ai' },
-        ].map(({ icon:Icon, label, sub, color, action }) => (
-          <div key={label} onClick={action} style={{ ...card, padding:22, textAlign:'center', cursor:'pointer' }}>
-            <Icon size={22} color={color} style={{ marginBottom:8 }}/>
-            <div style={{ fontSize:13, fontWeight:700, color:T.textPrimary }}>{label}</div>
-            <div style={{ fontSize:11, color:T.textMuted, marginTop:3 }}>{sub}</div>
-          </div>
-        ))}
-      </div>
-
-      <div style={{ display:'grid', gridTemplateColumns: isMobile || isTablet ? '1fr' : '1fr 360px', gap:20 }}>
-        <div style={{ ...card, overflow:'hidden' }}>
-          <div style={{ padding:'20px 22px', borderBottom:`1px solid ${T.divider}` }}>
-            <h2 style={{ fontSize:14, fontWeight:700, color:T.textPrimary, marginBottom:14 }}>{t('help_faq')}</h2>
-            <div style={{ position:'relative' }}>
-              <Search size={14} color={T.textMuted} style={{ position:'absolute', left:12, top:'50%', transform:'translateY(-50%)' }}/>
-              <input value={search} onChange={e=>setSearch(e.target.value)} placeholder={t('help_search')} style={{ ...inp, paddingLeft:36 }}/>
+      <div className="cols cols-main-side">
+        <section className="panel" style={{ overflow:'hidden' }}>
+          <div className="panel-head">
+            <h2 className="panel-title">{t('help_faq')}</h2>
+            <div className="input-wrap" style={{ flex:'1 1 220px', maxWidth:320 }}>
+              <Search size={14} className="lead-icon" aria-hidden="true"/>
+              <input className="input" type="search" aria-label={t('help_search')} value={search} onChange={e=>setSearch(e.target.value)} placeholder={t('help_search')}/>
             </div>
           </div>
-          <div style={{ padding:16, display:'flex', flexDirection:'column', gap:8 }}>
-            {filtered.length>0 ? filtered.map(f=><FAQItem key={f.q} q={f.q} a={f.a} T={T}/>) : <p style={{ textAlign:'center', fontSize:13, color:T.textMuted, padding:24 }}>No results for "{search}"</p>}
+          <div className="row-list">
+            {filtered.length>0
+              ? filtered.map(f=><FAQItem key={f.q} q={f.q} a={f.a}/>)
+              : <p className="empty">No results for "{search}"</p>}
           </div>
-        </div>
+        </section>
 
-        <div style={{ display:'flex', flexDirection:'column', gap:14 }}>
-          <div style={{ ...card, padding:22 }}>
-            <h2 style={{ fontSize:14, fontWeight:700, color:T.textPrimary, marginBottom:4 }}>{t('help_contact')}</h2>
-            <p style={{ fontSize:12, color:T.textMuted, marginBottom:18 }}>{t('help_contact_sub')}</p>
-            {sent && (
-              <div style={{ marginBottom:14, padding:12, background:'#f0fdf4', border:'1px solid #bbf7d0', borderRadius:12, fontSize:13, color:'#15803d', display:'flex', alignItems:'center', gap:8 }}>
-                <Check size={14}/> {t('help_sent')}
-              </div>
-            )}
-            <form onSubmit={handleSend} style={{ display:'flex', flexDirection:'column', gap:14 }}>
-              <div><label style={lbl}>{t('help_name')}</label><input value={name} onChange={e=>setName(e.target.value)} required placeholder={t('help_name')} style={inp}/></div>
-              <div><label style={lbl}>{t('help_email_lbl')}</label><input type="email" value={email} onChange={e=>setEmail(e.target.value)} required placeholder="your@email.com" style={inp}/></div>
+        <div className="stack">
+          <section className="panel row-list" style={{ overflow:'hidden' }}>
+            {contacts.map(({ label, sub, action }) => (
+              <button type="button" key={label} className="row row-button" onClick={action}>
+                <span className="row-main">
+                  <span className="row-title" style={{ display:'block' }}>{label}</span>
+                  <span className="small muted">{sub}</span>
+                </span>
+                <ChevronRight size={16} aria-hidden="true"/>
+              </button>
+            ))}
+          </section>
+
+          <section className="panel">
+            <div className="panel-head">
               <div>
-                <label style={lbl}>{t('help_subject')}</label>
-                <select value={subject} onChange={e=>setSubject(e.target.value)} style={inp}>
-                  <option value="">{t('select_topic')}</option>
-                  {['Upload / Processing Issue','Signal Quality Problem','Account / Login Help','Feature Request','Other'].map(o=><option key={o}>{o}</option>)}
+                <h2 className="panel-title">{t('help_contact')}</h2>
+                <p className="small muted">{t('help_contact_sub')}</p>
+              </div>
+            </div>
+            <form onSubmit={handleSend} className="panel-body form">
+              {sent && <div className="alert alert-success" role="status">{t('help_sent')}</div>}
+              <div className="field">
+                <label className="label" htmlFor="help-name">{t('help_name')}</label>
+                <input id="help-name" className="input" value={name} onChange={e=>setName(e.target.value)} required/>
+              </div>
+              <div className="field">
+                <label className="label" htmlFor="help-email">{t('help_email_lbl')}</label>
+                <input id="help-email" className="input" type="email" value={email} onChange={e=>setEmail(e.target.value)} required/>
+              </div>
+              <div className="field">
+                <label className="label" htmlFor="help-subject">{t('help_subject')}</label>
+                <select id="help-subject" className="input" value={subject} onChange={e=>setSubject(e.target.value)}>
+                  <option value="">Select a topic</option>
+                  {['Upload / processing issue','Signal quality problem','Account / login help','Feature request','Other'].map(o=><option key={o}>{o}</option>)}
                 </select>
               </div>
-              <div><label style={lbl}>{t('help_message')}</label><textarea value={message} onChange={e=>setMessage(e.target.value)} required rows={4} placeholder={t('help_message')} style={{ ...inp, resize:'none', fontFamily:'inherit' }}/></div>
-              <button type="submit" style={{ background:T.accent, color:T.accentText, border:'none', borderRadius:12, padding:'12px 0', fontWeight:700, fontSize:13, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', gap:8 }}>
-                <Mail size={14}/> {t('help_send')}
-              </button>
-            </form>
-          </div>
-
-          <div style={{ ...card, padding:18, background:`${T.accent}0e` }}>
-            <p style={{ fontSize:11, fontWeight:700, color:T.accent, marginBottom:12, textTransform:'uppercase', letterSpacing:0.8 }}>Other Ways to Reach Us</p>
-            {[{icon:Mail,text:'admire.digihealth@iihmrbangalore.edu.in'},{icon:Phone,text:'+91 80 2345 6789'},{icon:MessageCircle,text:'Live Chat: Mon–Fri, 9am–6pm IST'}].map(({icon:Icon,text})=>(
-              <div key={text} style={{ display:'flex', alignItems:'center', gap:8, fontSize:12, color:T.accent, marginBottom:8 }}>
-                <Icon size={12}/> {text}
+              <div className="field">
+                <label className="label" htmlFor="help-message">{t('help_message')}</label>
+                <textarea id="help-message" className="input" value={message} onChange={e=>setMessage(e.target.value)} required rows={4}/>
               </div>
-            ))}
-          </div>
+              <button type="submit" className="btn btn-primary">{t('help_send')}</button>
+            </form>
+          </section>
+
+          <section className="panel panel-body">
+            <h2 className="panel-title" style={{ marginBottom:6 }}>Other ways to reach us</h2>
+            <p className="small secondary" style={{ overflowWrap:'anywhere' }}>admire.digihealth@iihmrbangalore.edu.in</p>
+            <p className="small secondary">+91 80 2345 6789</p>
+            <p className="small secondary">Live chat: Monday to Friday, 9am to 6pm IST</p>
+          </section>
         </div>
       </div>
     </div>
