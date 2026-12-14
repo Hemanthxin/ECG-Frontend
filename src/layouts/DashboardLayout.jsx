@@ -79,7 +79,7 @@ export default function DashboardLayout() {
             </span>
           </Link>
 
-          <Link to="/upload" className="btn btn-primary btn-block">{t('nav_new_scan')}</Link>
+          <Link to="/upload" className="btn btn-signal btn-block">{t('nav_new_scan')}</Link>
 
           <nav className="nav" aria-label="Main">
             <NavItem to="/dashboard" icon={LayoutGrid}  label={t('nav_dashboard')} />

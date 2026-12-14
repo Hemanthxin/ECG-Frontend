@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { RefreshCw } from 'lucide-react';
+import { RefreshCw, UploadCloud, UserRound, LifeBuoy } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useUser }       from '../context/UserContext';
 import { useLanguage }   from '../context/LanguageContext';
@@ -69,6 +69,22 @@ export default function DashboardHome() {
             </div>
           ))}
         </div>
+
+        <ul className="feature-grid">
+          {[
+            { to: '/upload',  icon: UploadCloud, title: t('nav_upload'),  text: t('upload_sub') },
+            { to: '/profile', icon: UserRound,   title: t('nav_profile'), text: t('profile_sub') },
+            { to: '/support', icon: LifeBuoy,    title: t('nav_support'), text: t('help_sub') },
+          ].map(({ to, icon: Icon, title, text }) => (
+            <li key={to}>
+              <Link to={to} className="panel feature">
+                <Icon size={34} strokeWidth={1.2} aria-hidden="true" />
+                <strong>{title}</strong>
+                <span>{text}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
 
         <section className="panel" style={{ overflow: 'hidden' }}>
           <div className="panel-head">

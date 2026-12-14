@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import { useUser }     from "../context/UserContext";
 import { useTheme }    from "../pages/Themecontext";
 import { useLanguage } from "../context/LanguageContext";
+import { Grid3x3, Rows3, ScanSearch, Layers, Activity } from "lucide-react";
 
 /* ─── Helpers ─────────────────────────────────────────────────────────────── */
 function clean(arr) { return (arr||[]).map(v => (v===null||isNaN(v)?0:v)); }
@@ -88,9 +89,9 @@ function MedicalECG({ signals, leadList, recordId, canvasId }) {
 
     ctx.fillStyle="#fce8e8"; ctx.fillRect(0,0,W,H);
     ctx.fillStyle="#fff8f8"; ctx.fillRect(0,0,W,MT-2);
-    ctx.fillStyle="#888"; ctx.font=`${Math.round(W*.010)}px 'IBM Plex Sans',sans-serif`;
+    ctx.fillStyle="#888"; ctx.font=`${Math.round(W*.010)}px 'Poppins',sans-serif`;
     ctx.textAlign="center"; ctx.fillText("Samples",W/2,15);
-    ctx.fillStyle="#1f2937"; ctx.font=`bold ${Math.round(W*.015)}px 'IBM Plex Sans',sans-serif`;
+    ctx.fillStyle="#1f2937"; ctx.font=`bold ${Math.round(W*.015)}px 'Poppins',sans-serif`;
     ctx.fillText(`Medical Grid ECG | Record: ${recordId||"—"}`,W/2,MT-11);
 
     function grid(x,y,w,h){
@@ -129,17 +130,17 @@ function MedicalECG({ signals, leadList, recordId, canvasId }) {
       if(!isR){
         const sw=rw/4;
         ROWS[ri].labels.forEach((lbl,ci)=>{
-          ctx.fillStyle="#111"; ctx.font=`bold ${Math.round(W*.012)}px 'IBM Plex Sans',sans-serif`;
+          ctx.fillStyle="#111"; ctx.font=`bold ${Math.round(W*.012)}px 'Poppins',sans-serif`;
           ctx.textAlign="left"; ctx.fillText(lbl,rx+ci*sw+6,ry+15);
           if(ci>0){ctx.strokeStyle="#111";ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(rx+ci*sw,ry);ctx.lineTo(rx+ci*sw,ry+rh);ctx.stroke();}
         });
       } else {
-        ctx.fillStyle="#111"; ctx.font=`bold ${Math.round(W*.012)}px 'IBM Plex Sans',sans-serif`;
+        ctx.fillStyle="#111"; ctx.font=`bold ${Math.round(W*.012)}px 'Poppins',sans-serif`;
         ctx.textAlign="left"; ctx.fillText(ROWS[ri].labels[0],rx+6,ry+15);
       }
     }
     ctx.strokeStyle="#ccc"; ctx.lineWidth=1; ctx.strokeRect(ML,MT,PW,PH);
-    ctx.fillStyle="#888"; ctx.font=`${Math.round(W*.009)}px 'IBM Plex Sans',sans-serif`;
+    ctx.fillStyle="#888"; ctx.font=`${Math.round(W*.009)}px 'Poppins',sans-serif`;
     ctx.textAlign="right"; ctx.fillText("25 mm/s  ·  10 mm/mV",W-MR-4,H-4);
   },[signals,leadList,recordId]);
 
@@ -214,6 +215,7 @@ export default function UploadECG() {
   const folderInputRef = useRef(null);
   const multiInputRef  = useRef(null);
   const singleInputRef = useRef(null);
+  const [dragOver, setDragOver] = useState(false);
 
   // 7 tabs
   const TABS = [
@@ -472,12 +474,18 @@ export default function UploadECG() {
 
   const goTo = (i) => { setBatchViewIdx(i); setSelLead(batchResults[i]?.data?.lead_list?.[0]||null); };
 
+  const onDrop = (e) => {
+    e.preventDefault();
+    setDragOver(false);
+    if (!isProcessing) onBatchFiles(e.dataTransfer.files);
+  };
+
   const PIPELINE = [
-    { label:"Grid detection",  sub:"Roboflow isolates the ECG area" },
-    { label:"Row detection",   sub:"YOLO finds 4 waveform rows" },
-    { label:"Lead detection",  sub:"YOLO isolates 13 leads" },
-    { label:"Masking",         sub:"nnU-Net separates the trace" },
-    { label:"Signal values",   sub:"Amplitudes are read from the mask" },
+    { icon:Grid3x3, label:"Grid detection",  sub:"Roboflow isolates the ECG area" },
+    { icon:Rows3, label:"Row detection",   sub:"YOLO finds 4 waveform rows" },
+    { icon:ScanSearch, label:"Lead detection",  sub:"YOLO isolates 13 leads" },
+    { icon:Layers, label:"Masking",         sub:"nnU-Net separates the trace" },
+    { icon:Activity, label:"Signal values",   sub:"Amplitudes are read from the mask" },
   ];
 
   const heading = { fontSize:15, fontWeight:600, marginBottom:12 };
@@ -503,19 +511,28 @@ export default function UploadECG() {
             <input ref={multiInputRef} type="file" multiple accept="image/*" style={{display:"none"}} onChange={e=>onBatchFiles(e.target.files)}/>
             <input ref={folderInputRef} type="file" webkitdirectory="" directory="" multiple style={{display:"none"}} onChange={e=>onBatchFiles(e.target.files)}/>
 
-            <div className="actions">
-              <button type="button" className="btn btn-lg" style={{maxWidth:"100%"}} onClick={()=>singleInputRef.current?.click()}>
-                <span className="truncate">{file ? file.name : t('upload_choose')}</span>
-              </button>
-              <button type="button" className="btn btn-lg" onClick={()=>multiInputRef.current?.click()} disabled={isProcessing}>
-                {batchFiles.length > 0 ? `${batchFiles.length} files selected` : "Choose multiple files"}
-              </button>
-              <button type="button" className="btn btn-lg" onClick={()=>folderInputRef.current?.click()} disabled={isProcessing}>
-                Choose folder
-              </button>
+            <div className="drop" data-over={dragOver}
+              onDragOver={e=>{ e.preventDefault(); setDragOver(true); }}
+              onDragLeave={e=>{ if (!e.currentTarget.contains(e.relatedTarget)) setDragOver(false); }}
+              onDrop={onDrop}>
+              {file && previewUrl && <img src={previewUrl} alt="Selected ECG"/>}
+              <div style={{maxWidth:"100%"}}>
+                <h3 style={{overflowWrap:"anywhere"}}>
+                  {file ? file.name : batchFiles.length > 0 ? `${batchFiles.length} images selected` : "Drop an ECG image here"}
+                </h3>
+                <p>{file || batchFiles.length > 0 ? "Ready to analyze. Drop another to replace it." : "Or choose one image, several images or a whole folder."}</p>
+              </div>
+              <div className="actions" style={{justifyContent:"center"}}>
+                <button type="button" className="btn" onClick={()=>{ singleInputRef.current.value=""; singleInputRef.current.click(); }} disabled={isProcessing}>Choose image</button>
+                <button type="button" className="btn" onClick={()=>multiInputRef.current?.click()} disabled={isProcessing}>Choose multiple files</button>
+                <button type="button" className="btn" onClick={()=>folderInputRef.current?.click()} disabled={isProcessing}>Choose folder</button>
+              </div>
             </div>
 
-            <div className="actions">
+            <div className="actions" style={{justifyContent:"space-between"}}>
+              <button type="button" className="btn" onClick={()=>window.open('https://wa.me/918884774504?text='+encodeURIComponent('Hi! I would like to digitize an ECG image.'),'_blank')}>
+                Send via WhatsApp
+              </button>
               {!isBatchMode && (
                 <button type="button" className="btn btn-primary btn-lg" onClick={onAnalyze} disabled={loading||!file}>
                   {loading ? <><span className="spinner"/> {t('upload_processing')}</> : t('upload_analyze')}
@@ -529,9 +546,6 @@ export default function UploadECG() {
               {batchProcessing && (
                 <button type="button" className="btn btn-danger btn-lg" onClick={stopBatch}>Stop</button>
               )}
-              <button type="button" className="btn btn-lg" onClick={()=>window.open('https://wa.me/918884774504?text='+encodeURIComponent('Hi! I would like to digitize an ECG image.'),'_blank')}>
-                Send via WhatsApp
-              </button>
             </div>
 
             {isBatchMode && batchFiles.length > 0 && !batchProcessing && batchResults.length === 0 && (
@@ -753,14 +767,19 @@ export default function UploadECG() {
 
         {/* Empty state */}
         {!showResults && !loading && !batchProcessing && (
-          <section className="panel empty">
-            <h3>{t('upload_empty_h')}</h3>
-            <p>{t('upload_empty_p')}</p>
-            <ol className="steps">
-              {PIPELINE.map(step=>(
-                <li key={step.label}>
-                  <strong className="secondary">{step.label}</strong>
-                  <span className="small" style={{display:"block",maxWidth:170}}>{step.sub}</span>
+          <section>
+            <div className="empty" style={{paddingTop:8}}>
+              <h3>{t('upload_empty_h')}</h3>
+              <p>{t('upload_empty_p')}</p>
+            </div>
+            <ol className="feature-grid">
+              {PIPELINE.map(({ icon: Icon, label, sub }, i)=>(
+                <li key={label}>
+                  <div className="panel feature">
+                    <Icon size={34} strokeWidth={1.2} aria-hidden="true"/>
+                    <strong>{i+1}. {label}</strong>
+                    <span>{sub}</span>
+                  </div>
                 </li>
               ))}
             </ol>

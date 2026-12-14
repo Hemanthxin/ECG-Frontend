@@ -21,29 +21,43 @@ const LEADS = [
   { name: 'III', y: 94, path: leadPath(94, 7, 1.5, 1.6) },
 ];
 
-function EcgPaper() {
+function Traces({ ink, label }) {
+  return LEADS.map(lead => (
+    <g key={lead.name}>
+      <path d={lead.path} fill="none" stroke={ink} strokeWidth="0.45" strokeLinejoin="round" strokeLinecap="round" />
+      <text x="13" y={lead.y - 9} fontSize="3.6" fontWeight="600" fill={label}>{lead.name}</text>
+    </g>
+  ));
+}
+
+function ScanFigure() {
   return (
-    <svg className="auth-paper" viewBox="0 0 150 112" preserveAspectRatio="xMinYMid slice" role="img"
-      aria-label="Illustration of leads I, II and III on ECG paper">
-      <defs>
-        <pattern id="mm" width="1" height="1" patternUnits="userSpaceOnUse">
-          <path d="M1 0H0V1" fill="none" stroke="#f4d3cf" strokeWidth="0.08" />
-        </pattern>
-        <pattern id="mm5" width="5" height="5" patternUnits="userSpaceOnUse">
-          <rect width="5" height="5" fill="url(#mm)" />
-          <path d="M5 0H0V5" fill="none" stroke="#e5a5a0" strokeWidth="0.16" />
-        </pattern>
-      </defs>
-      <rect x="-200" y="-100" width="600" height="320" fill="url(#mm5)" />
-      {LEADS.map(lead => (
-        <g key={lead.name}>
-          <path className="auth-trace" d={lead.path} pathLength="1" fill="none" stroke="#18242f"
-            strokeWidth="0.35" strokeLinejoin="round" strokeLinecap="round" />
-          <text x="13" y={lead.y - 9} fontSize="3.2" fontWeight="600" fill="#18242f">{lead.name}</text>
-        </g>
-      ))}
-      <text x="4" y="108" fontSize="2.6" fill="#5c6a78">25 mm/s, 10 mm/mV</text>
-    </svg>
+    <figure className="auth-scan" role="img" aria-label="Illustration: an ECG paper strip being turned into a digitized signal">
+      <div className="scan">
+        <svg viewBox="0 0 150 96" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="mm" width="1" height="1" patternUnits="userSpaceOnUse">
+              <path d="M1 0H0V1" fill="none" stroke="#f2cbc6" strokeWidth="0.08" />
+            </pattern>
+            <pattern id="mm5" width="5" height="5" patternUnits="userSpaceOnUse">
+              <rect width="5" height="5" fill="url(#mm)" />
+              <path d="M5 0H0V5" fill="none" stroke="#dd9690" strokeWidth="0.18" />
+            </pattern>
+          </defs>
+          <rect x="-200" y="-100" width="600" height="320" fill="url(#mm5)" />
+          <g transform="translate(0 -12)"><Traces ink="#2b2f36" label="#2b2f36" /></g>
+        </svg>
+        <svg className="scan-digital" viewBox="0 0 150 96" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+          <rect x="-200" y="-100" width="600" height="320" fill="#102d34" />
+          <g transform="translate(0 -12)"><Traces ink="#6fd0b4" label="#ffffff" /></g>
+        </svg>
+        <span className="scan-edge" />
+      </div>
+      <figcaption className="scan-caption">
+        <span>Paper scan, 25 mm/s, 10 mm/mV</span>
+        <span>Digitized signal</span>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -194,7 +208,7 @@ export default function LoginSignup() {
             <h2>Turn paper ECGs into signal data</h2>
             <p>Upload a scan or photo of a 12-lead ECG. Review each lead as a waveform and export a PDF report.</p>
           </div>
-          <EcgPaper />
+          <ScanFigure />
         </aside>
 
         <main className="auth-main">

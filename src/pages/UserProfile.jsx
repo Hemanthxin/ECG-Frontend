@@ -172,6 +172,7 @@ export default function Profile() {
 
       <div className="cols cols-side-main">
         <section className="panel">
+          <div className="profile-band" aria-hidden="true" />
           <div className="panel-body stack" style={{ alignItems: 'center', textAlign: 'center' }}>
             {profilePic
               ? <img src={profilePic} alt="Profile" className="avatar avatar-lg"/>
