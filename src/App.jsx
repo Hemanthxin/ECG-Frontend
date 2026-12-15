@@ -4,8 +4,8 @@ import { UserProvider }     from './context/UserContext';
 import { ThemeProvider }    from './pages/Themecontext';
 import { LanguageProvider } from './context/LanguageContext';
 
-// ── Shared styles ──
-import './ui.css';
+// ── Global responsive styles ──
+import './responsive.css';
 
 import DashboardLayout from './layouts/DashboardLayout';
 import DashboardHome   from './pages/DashboardHome';
