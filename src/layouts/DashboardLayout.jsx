@@ -79,7 +79,7 @@ export default function DashboardLayout() {
             <img
               src="/cropped-cropped-IIHMR-Logo-03.png"
               alt="IIHMR Logo"
-              style={{ height: 44, width: 'auto', objectFit: 'contain', maxWidth: '100%' }}
+              style={{ height: 44, width: 'auto', objectFit: 'contain', maxWidth: '100%', ...(T.key !== 'light' && { background: '#fff', padding: 6, borderRadius: 8 }) }}
             />
           </div>
         )}
@@ -208,6 +208,7 @@ export default function DashboardLayout() {
               width: 'auto',
               objectFit: 'contain',
               maxWidth: 'calc(100vw - 120px)',  // never overflow the screen
+              ...(T.key !== 'light' && { background: '#fff', padding: 4, borderRadius: 8 }),
             }}
           />
         </div>

@@ -20,7 +20,7 @@ return(
 <XAxis dataKey="lead"/>
 <YAxis/>
 <Tooltip/>
-<Bar dataKey="snr" fill="#047857"/>
+<Bar dataKey="snr" fill="#6074E6"/>
 
 </BarChart>
 

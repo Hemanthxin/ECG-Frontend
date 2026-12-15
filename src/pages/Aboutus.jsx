@@ -72,9 +72,9 @@ function PaperModal({ paper, T, onClose, t }) {
 function PersonPhoto({ src, name, size, radius }) {
   return (
     <div 
-      style={{ width:size, height:size, borderRadius:radius, overflow:'hidden', flexShrink:0, border:'4px solid rgba(37,99,235,0.2)', boxShadow:'0 6px 24px rgba(0,0,0,0.14)', transition:'all 0.3s ease', cursor:'pointer' }}
-      onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.05) rotate(1deg)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.25)'; e.currentTarget.style.borderColor = 'rgba(37,99,235,0.5)'; }}
-      onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1) rotate(0deg)'; e.currentTarget.style.boxShadow = '0 6px 24px rgba(0,0,0,0.14)'; e.currentTarget.style.borderColor = 'rgba(37,99,235,0.2)'; }}
+      style={{ width:size, height:size, borderRadius:radius, overflow:'hidden', flexShrink:0, border:'4px solid rgba(96,116,230,0.2)', boxShadow:'0 6px 24px rgba(0,0,0,0.14)', transition:'all 0.3s ease', cursor:'pointer' }}
+      onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.05) rotate(1deg)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.25)'; e.currentTarget.style.borderColor = 'rgba(96,116,230,0.5)'; }}
+      onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1) rotate(0deg)'; e.currentTarget.style.boxShadow = '0 6px 24px rgba(0,0,0,0.14)'; e.currentTarget.style.borderColor = 'rgba(96,116,230,0.2)'; }}
     >
       <img src={src} alt={name} onError={(e) => { e.target.onerror = null; e.target.style.display = 'none'; e.target.parentNode.style.background = '#e2e8f0'; }} style={{ width:'100%', height:'100%', objectFit:'cover', display:'block', transition:'transform 0.3s ease' }}/>
     </div>

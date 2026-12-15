@@ -72,9 +72,9 @@ export default function HelpSupport() {
 
       <div style={{ display:'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3,1fr)', gap:14, marginBottom:24 }}>
         {[
-          { icon: FileText, label: t('help_docs'), sub: t('help_docs_sub'), color: '#2563eb', action: () => window.open('/documentation.pdf', '_blank') },
-          { icon: MessageCircle, label: t('help_chat'), sub: t('help_chat_sub'), color: '#0d9488', action: () => window.open('https://wa.me/918884774504', '_blank') },
-          { icon: Mail, label: t('help_email_card'), sub: 'admire@ihmr.ai', color: '#7c3aed', action: () => window.location.href = 'mailto:admire@ihmr.ai' },
+          { icon: FileText, label: t('help_docs'), sub: t('help_docs_sub'), color: '#6074E6', action: () => window.open('/documentation.pdf', '_blank') },
+          { icon: MessageCircle, label: t('help_chat'), sub: t('help_chat_sub'), color: '#6074E6', action: () => window.open('https://wa.me/918884774504', '_blank') },
+          { icon: Mail, label: t('help_email_card'), sub: 'admire@ihmr.ai', color: '#6074E6', action: () => window.location.href = 'mailto:admire@ihmr.ai' },
         ].map(({ icon:Icon, label, sub, color, action }) => (
           <div key={label} onClick={action} style={{ ...card, padding:22, textAlign:'center', cursor:'pointer' }}>
             <Icon size={22} color={color} style={{ marginBottom:8 }}/>

@@ -153,7 +153,7 @@ export default function UserInfo() {
         <button
           type="submit"
           className="w-full text-white py-3 rounded-lg mt-6 font-medium"
-          style={{ backgroundColor: "#047857" }}
+          style={{ backgroundColor: "#00226D" }}
         >
           Next
         </button>

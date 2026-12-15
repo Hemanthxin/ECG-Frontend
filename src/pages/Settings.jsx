@@ -130,7 +130,7 @@ function ApiModal({ T, t, onClose }) {
       <div style={{ marginBottom:16 }}>
         <label style={{ display:'block', fontSize:11, fontWeight:700, color:T.textMuted, textTransform:'uppercase', letterSpacing:1, marginBottom:8 }}>Your API Key</label>
         <div style={{ display:'flex', gap:8, flexWrap:'wrap' }}>
-          <div style={{ flex:1, minWidth:120, padding:'10px 14px', borderRadius:12, border:`1px solid ${T.cardBorder}`, background:T.inputBg, fontSize:12, fontFamily:'monospace', color:T.textPrimary, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>
+          <div style={{ flex:1, minWidth:120, padding:'10px 14px', borderRadius:12, border:`1px solid ${T.cardBorder}`, background:T.inputBg, fontSize:12, fontFamily:"'PT Sans', sans-serif", color:T.textPrimary, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>
             {showToken?token:'•'.repeat(token.length)}
           </div>
           <button onClick={()=>setShowToken(!showToken)} style={{ padding:'10px 14px', borderRadius:12, border:`1px solid ${T.cardBorder}`, background:T.cardBg, color:T.textMuted, fontSize:12, cursor:'pointer', flexShrink:0 }}>{showToken?'Hide':'Show'}</button>
@@ -139,7 +139,7 @@ function ApiModal({ T, t, onClose }) {
       </div>
       <div style={{ padding:'12px 16px', background:'#fef3c7', border:'1px solid #fde68a', borderRadius:12, fontSize:12, color:'#92400e', lineHeight:1.6, marginBottom:18 }}>⚠ Never share your API key publicly.</div>
       <div style={{ fontSize:12, color:T.textMuted, marginBottom:6, fontWeight:600 }}>API Endpoint</div>
-      <div style={{ padding:'10px 14px', borderRadius:12, border:`1px solid ${T.cardBorder}`, background:T.inputBg, fontSize:12, fontFamily:'monospace', color:T.textPrimary, marginBottom:16, wordBreak:'break-all' }}>http://127.0.0.1:8001/api/upload-ecg</div>
+      <div style={{ padding:'10px 14px', borderRadius:12, border:`1px solid ${T.cardBorder}`, background:T.inputBg, fontSize:12, fontFamily:"'PT Sans', sans-serif", color:T.textPrimary, marginBottom:16, wordBreak:'break-all' }}>http://127.0.0.1:8001/api/upload-ecg</div>
       <button onClick={onClose} style={{ width:'100%', padding:'11px 0', borderRadius:12, border:'none', background:T.accent, color:T.accentText, fontWeight:700, fontSize:13, cursor:'pointer' }}>Close</button>
     </Modal>
   );

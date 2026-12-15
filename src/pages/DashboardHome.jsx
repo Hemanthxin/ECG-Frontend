@@ -38,10 +38,10 @@ export default function DashboardHome() {
   const statsColumns = isMobile ? '1fr 1fr' : isTablet ? '1fr 1fr' : 'repeat(4,1fr)';
 
   const stats = [
-    { label:t('dash_total_scans'), value: scanData?.total_scans ?? '—', sub:'All time',          icon:Activity,   color:'#2563eb', bg:'#eff6ff' },
-    { label:'Leads',               value: scanData?.avg_leads   ?? '—', sub:'Per scan',          icon:BarChart2,  color:'#0d9488', bg:'#f0fdf4' },
-    { label:t('dash_avg_time'),    value: scanData?.avg_duration?? '—', sub:'Per ECG scan',      icon:Clock,      color:'#7c3aed', bg:'#f5f3ff' },
-    { label:t('dash_avg_dice'),    value: scanData?.scans?.[0]?.leads_count ?? '—', sub:'Last scan leads', icon:TrendingUp, color:'#ea580c', bg:'#fff7ed' },
+    { label:t('dash_total_scans'), value: scanData?.total_scans ?? '—', sub:'All time',          icon:Activity,   color:'#00226D', bg:'#ECEEFC' },
+    { label:'Leads',               value: scanData?.avg_leads   ?? '—', sub:'Per scan',          icon:BarChart2,  color:'#6074E6', bg:'#ECEEFC' },
+    { label:t('dash_avg_time'),    value: scanData?.avg_duration?? '—', sub:'Per ECG scan',      icon:Clock,      color:'#00226D', bg:'#ECEEFC' },
+    { label:t('dash_avg_dice'),    value: scanData?.scans?.[0]?.leads_count ?? '—', sub:'Last scan leads', icon:TrendingUp, color:'#6074E6', bg:'#ECEEFC' },
   ];
 
   return (
@@ -118,7 +118,7 @@ export default function DashboardHome() {
             {(scanData?.scans || []).slice(0, 10).map(scan => (
               <div key={scan.id} style={{ background:T.inputBg, borderRadius:12, padding:'12px 14px', border:`1px solid ${T.cardBorder}` }}>
                 <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:8 }}>
-                  <div style={{ fontFamily:'monospace', fontSize:12, fontWeight:700, color:T.textPrimary }}>{scan.record_id}</div>
+                  <div style={{ fontFamily:"'PT Sans', sans-serif", fontSize:12, fontWeight:700, color:T.textPrimary }}>{scan.record_id}</div>
                   <span style={{ display:'inline-flex', alignItems:'center', gap:4, background:T.badgeBg, color:T.badgeTxt, border:`1px solid ${T.badgeBorder}`, fontSize:10, fontWeight:600, padding:'3px 8px', borderRadius:20 }}>
                     <span style={{ width:5, height:5, borderRadius:'50%', background:T.badgeTxt, display:'inline-block' }}/>
                     {t('dash_success')}
@@ -159,7 +159,7 @@ export default function DashboardHome() {
                     onMouseEnter={e => e.currentTarget.style.background = T.tableRowHov}
                     onMouseLeave={e => e.currentTarget.style.background = T.tableRow}
                   >
-                    <td style={{ padding: isTablet ? '11px 14px' : '13px 24px', fontFamily:'monospace', fontSize:11, fontWeight:700, color:T.textPrimary }}>{scan.record_id}</td>
+                    <td style={{ padding: isTablet ? '11px 14px' : '13px 24px', fontFamily:"'PT Sans', sans-serif", fontSize:11, fontWeight:700, color:T.textPrimary }}>{scan.record_id}</td>
                     <td style={{ padding: isTablet ? '11px 14px' : '13px 24px', fontSize:11, color:T.textMuted, whiteSpace:'nowrap' }}>{scan.created_at}</td>
                     <td style={{ padding: isTablet ? '11px 14px' : '13px 24px', fontSize:12, fontWeight:600, color:T.textPrimary }}>{scan.leads_count}</td>
                     <td style={{ padding: isTablet ? '11px 14px' : '13px 24px', fontSize:11, color:T.textMuted }}>{scan.duration}</td>

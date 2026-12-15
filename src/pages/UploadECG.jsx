@@ -6,8 +6,8 @@ import { useLanguage } from "../context/LanguageContext";
 /* ─── Font ────────────────────────────────────────────────────────────────── */
 const fontLink = document.createElement("link");
 fontLink.rel = "stylesheet";
-fontLink.href = "https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap";
-if (!document.querySelector('link[href*="DM+Sans"]')) document.head.appendChild(fontLink);
+fontLink.href = "https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap";
+if (!document.querySelector('link[href*="PT+Sans"]')) document.head.appendChild(fontLink);
 
 /* ─── Helpers ─────────────────────────────────────────────────────────────── */
 function clean(arr) { return (arr||[]).map(v => (v===null||isNaN(v)?0:v)); }
@@ -25,7 +25,7 @@ function isImageFile(f) {
 }
 
 /* ─── Sparkline ───────────────────────────────────────────────────────────── */
-function Sparkline({ data, color="#2563eb", height=64, bgColor="#f9fafb" }) {
+function Sparkline({ data, color="#6074E6", height=64, bgColor="#f9fafb" }) {
   const ref = useRef(null);
   useEffect(()=>{
     const c = ref.current; if(!c||!data?.length) return;
@@ -55,8 +55,8 @@ function OverlaySpark({ data }) {
     const pts=downsample(clean(data),600);
     const mn=Math.min(...pts),mx=Math.max(...pts),rng=mx-mn||1;
     ctx.clearRect(0,0,W,H);
-    ctx.fillStyle="#0d0d1a"; ctx.fillRect(0,0,W,H);
-    ctx.beginPath(); ctx.strokeStyle="#00ffcc"; ctx.lineWidth=1.5; ctx.lineJoin="round";
+    ctx.fillStyle="#091650"; ctx.fillRect(0,0,W,H);
+    ctx.beginPath(); ctx.strokeStyle="#A5B0F2"; ctx.lineWidth=1.5; ctx.lineJoin="round";
     pts.forEach((v,i)=>{
       const x=(i/(pts.length-1))*W, y=H-((v-mn)/rng)*(H-6)-3;
       i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
@@ -94,9 +94,9 @@ function MedicalECG({ signals, leadList, recordId, canvasId }) {
 
     ctx.fillStyle="#fce8e8"; ctx.fillRect(0,0,W,H);
     ctx.fillStyle="#fff8f8"; ctx.fillRect(0,0,W,MT-2);
-    ctx.fillStyle="#888"; ctx.font=`${Math.round(W*.010)}px 'DM Mono',monospace`;
+    ctx.fillStyle="#888"; ctx.font=`${Math.round(W*.010)}px 'PT Sans',sans-serif`;
     ctx.textAlign="center"; ctx.fillText("Samples",W/2,15);
-    ctx.fillStyle="#1f2937"; ctx.font=`bold ${Math.round(W*.015)}px 'DM Sans',sans-serif`;
+    ctx.fillStyle="#1f2937"; ctx.font=`bold ${Math.round(W*.015)}px 'PT Sans',sans-serif`;
     ctx.fillText(`Medical Grid ECG | Record: ${recordId||"—"}`,W/2,MT-11);
 
     function grid(x,y,w,h){
@@ -135,17 +135,17 @@ function MedicalECG({ signals, leadList, recordId, canvasId }) {
       if(!isR){
         const sw=rw/4;
         ROWS[ri].labels.forEach((lbl,ci)=>{
-          ctx.fillStyle="#111"; ctx.font=`bold ${Math.round(W*.012)}px 'DM Sans',sans-serif`;
+          ctx.fillStyle="#111"; ctx.font=`bold ${Math.round(W*.012)}px 'PT Sans',sans-serif`;
           ctx.textAlign="left"; ctx.fillText(lbl,rx+ci*sw+6,ry+15);
           if(ci>0){ctx.strokeStyle="#111";ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(rx+ci*sw,ry);ctx.lineTo(rx+ci*sw,ry+rh);ctx.stroke();}
         });
       } else {
-        ctx.fillStyle="#111"; ctx.font=`bold ${Math.round(W*.012)}px 'DM Sans',sans-serif`;
+        ctx.fillStyle="#111"; ctx.font=`bold ${Math.round(W*.012)}px 'PT Sans',sans-serif`;
         ctx.textAlign="left"; ctx.fillText(ROWS[ri].labels[0],rx+6,ry+15);
       }
     }
     ctx.strokeStyle="#ccc"; ctx.lineWidth=1; ctx.strokeRect(ML,MT,PW,PH);
-    ctx.fillStyle="#888"; ctx.font=`${Math.round(W*.009)}px 'DM Mono',monospace`;
+    ctx.fillStyle="#888"; ctx.font=`${Math.round(W*.009)}px 'PT Sans',sans-serif`;
     ctx.textAlign="right"; ctx.fillText("25 mm/s  ·  10 mm/mV",W-MR-4,H-4);
   },[signals,leadList,recordId]);
 
@@ -466,7 +466,7 @@ export default function UploadECG() {
   const card    = { background:T.cardBg, border:`1px solid ${T.cardBorder}`, borderRadius:16, padding:"22px 24px", marginBottom:20, boxShadow:T.cardShadow, width:"100%", boxSizing:"border-box" };
   const cardTtl = { fontSize:11, fontWeight:700, color:T.textMuted, letterSpacing:1, textTransform:"uppercase", marginBottom:14 };
   const statCard= { flex:"1 1 calc(50% - 14px)", minWidth:110, background:T.cardBg, border:`1px solid ${T.cardBorder}`, borderRadius:14, padding:"16px 18px", boxShadow:T.cardShadow, boxSizing:"border-box" };
-  const tabBase = { flex:"1 1 auto", textAlign:"center", padding:"8px 14px", borderRadius:9, border:"none", cursor:"pointer", fontSize:11, fontWeight:600, fontFamily:"'DM Sans',sans-serif", transition:"all .15s", whiteSpace:"nowrap" };
+  const tabBase = { flex:"1 1 auto", textAlign:"center", padding:"8px 14px", borderRadius:9, border:"none", cursor:"pointer", fontSize:11, fontWeight:600, fontFamily:"'PT Sans',sans-serif", transition:"all .15s", whiteSpace:"nowrap" };
 
   const PipelineBadge = ({step, label, active}) => (
     <div style={{display:"flex",alignItems:"center",gap:6,padding:"5px 10px",borderRadius:8,background:active?`${T.accent}18`:"transparent",border:`1px solid ${active?T.accent:T.cardBorder}`,fontSize:11,fontWeight:600,color:active?T.accent:T.textMuted,flexShrink:0}}>
@@ -481,7 +481,7 @@ export default function UploadECG() {
   const isProcessing      = isBatchMode ? batchProcessing : loading;
 
   return (
-    <div style={{fontFamily:"'DM Sans',sans-serif",background:T.pageBg,minHeight:"100vh",padding:"clamp(16px,4vw,32px)",width:"100%",boxSizing:"border-box",overflowX:"hidden",position:"relative"}}>
+    <div style={{fontFamily:"'PT Sans',sans-serif",background:T.pageBg,minHeight:"100vh",padding:"clamp(16px,4vw,32px)",width:"100%",boxSizing:"border-box",overflowX:"hidden",position:"relative"}}>
       <style>{`
         @keyframes ecgpulse{0%,100%{opacity:1}50%{opacity:.35}}
         @keyframes ecgspin{to{transform:rotate(360deg)}}
@@ -527,14 +527,14 @@ export default function UploadECG() {
 
           {/* Multi file (NEW) */}
           <input ref={multiInputRef} type="file" multiple accept="image/*" style={{display:"none"}} onChange={e=>onBatchFiles(e.target.files)}/>
-          <button onClick={()=>multiInputRef.current?.click()} disabled={isProcessing} style={{flex:"0 0 auto",padding:"13px 18px",borderRadius:10,border:`1.5px dashed ${batchFiles.length>0?T.accent:T.cardBorder}`,background:batchFiles.length>0?`${T.accent}0e`:T.inputBg,color:batchFiles.length>0?T.accent:T.textMuted,fontWeight:600,fontSize:12,cursor:isProcessing?"not-allowed":"pointer",display:"flex",alignItems:"center",gap:8,transition:"all .18s",fontFamily:"'DM Sans',sans-serif"}}>
+          <button onClick={()=>multiInputRef.current?.click()} disabled={isProcessing} style={{flex:"0 0 auto",padding:"13px 18px",borderRadius:10,border:`1.5px dashed ${batchFiles.length>0?T.accent:T.cardBorder}`,background:batchFiles.length>0?`${T.accent}0e`:T.inputBg,color:batchFiles.length>0?T.accent:T.textMuted,fontWeight:600,fontSize:12,cursor:isProcessing?"not-allowed":"pointer",display:"flex",alignItems:"center",gap:8,transition:"all .18s",fontFamily:"'PT Sans',sans-serif"}}>
             <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20"/></svg>
             {batchFiles.length > 0 ? `${batchFiles.length} files` : "Multi-File"}
           </button>
 
           {/* Folder (NEW) */}
           <input ref={folderInputRef} type="file" webkitdirectory="" directory="" multiple style={{display:"none"}} onChange={e=>onBatchFiles(e.target.files)}/>
-          <button onClick={()=>folderInputRef.current?.click()} disabled={isProcessing} style={{flex:"0 0 auto",padding:"13px 18px",borderRadius:10,border:`1.5px dashed ${T.cardBorder}`,background:T.inputBg,color:T.textMuted,fontWeight:600,fontSize:12,cursor:isProcessing?"not-allowed":"pointer",display:"flex",alignItems:"center",gap:8,transition:"all .18s",fontFamily:"'DM Sans',sans-serif"}}>
+          <button onClick={()=>folderInputRef.current?.click()} disabled={isProcessing} style={{flex:"0 0 auto",padding:"13px 18px",borderRadius:10,border:`1.5px dashed ${T.cardBorder}`,background:T.inputBg,color:T.textMuted,fontWeight:600,fontSize:12,cursor:isProcessing?"not-allowed":"pointer",display:"flex",alignItems:"center",gap:8,transition:"all .18s",fontFamily:"'PT Sans',sans-serif"}}>
             <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
             Folder
           </button>
@@ -559,7 +559,7 @@ export default function UploadECG() {
 
           {/* Stop button — batch (NEW) */}
           {batchProcessing && (
-            <button onClick={stopBatch} style={{flex:"0 0 auto",padding:"13px 20px",borderRadius:10,border:"none",background:"#ef4444",color:"#fff",fontWeight:700,fontSize:13,cursor:"pointer",display:"flex",alignItems:"center",gap:6,fontFamily:"'DM Sans',sans-serif"}}>
+            <button onClick={stopBatch} style={{flex:"0 0 auto",padding:"13px 20px",borderRadius:10,border:"none",background:"#ef4444",color:"#fff",fontWeight:700,fontSize:13,cursor:"pointer",display:"flex",alignItems:"center",gap:6,fontFamily:"'PT Sans',sans-serif"}}>
               ■ Stop
             </button>
           )}
@@ -578,7 +578,7 @@ export default function UploadECG() {
             </div>
             <div style={{display:"flex",flexWrap:"wrap",gap:6}}>
               {batchFiles.slice(0,30).map((f,i) => (
-                <span key={i} style={{fontSize:10,color:T.textSecondary,background:T.cardBg,border:`1px solid ${T.cardBorder}`,borderRadius:6,padding:"3px 8px",fontFamily:"'DM Mono',monospace"}}>{f.name}</span>
+                <span key={i} style={{fontSize:10,color:T.textSecondary,background:T.cardBg,border:`1px solid ${T.cardBorder}`,borderRadius:6,padding:"3px 8px",fontFamily:"'PT Sans',sans-serif"}}>{f.name}</span>
               ))}
               {batchFiles.length > 30 && <span style={{fontSize:10,color:T.textMuted,padding:"3px 8px"}}>…and {batchFiles.length-30} more</span>}
             </div>
@@ -603,9 +603,9 @@ export default function UploadECG() {
         <div style={{...card, padding:"16px 20px", marginBottom:20}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
             <div style={{fontSize:12,fontWeight:600,color:T.textPrimary}}>
-              Processing: <span style={{fontFamily:"'DM Mono',monospace",color:T.accent}}>{batchProgress.current}</span>
+              Processing: <span style={{fontFamily:"'PT Sans',sans-serif",color:T.accent}}>{batchProgress.current}</span>
             </div>
-            <div style={{fontSize:12,fontWeight:700,fontFamily:"'DM Mono',monospace",color:T.accent}}>
+            <div style={{fontSize:12,fontWeight:700,fontFamily:"'PT Sans',sans-serif",color:T.accent}}>
               {batchProgress.done}/{batchProgress.total}
               <span style={{color:T.textMuted,fontWeight:400,marginLeft:8}}>
                 ({batchSuccessCount} OK{batchErrors.length > 0 ? `, ${batchErrors.length} failed` : ""})
@@ -624,7 +624,7 @@ export default function UploadECG() {
           <div style={{textAlign:"center",marginTop:14}}>
             <svg width="220" height="40" viewBox="0 0 220 40" style={{overflow:"visible",maxWidth:"100%"}}>
               <path d="M 0 20 L 40 20 L 50 5 L 65 38 L 85 2 L 105 35 L 115 20 L 220 20" fill="none" stroke={T.divider||"#e5e7eb"} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M 0 20 L 40 20 L 50 5 L 65 38 L 85 2 L 105 35 L 115 20 L 220 20" fill="none" stroke={T.accent||"#2563eb"} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{strokeDasharray:"600px",strokeDashoffset:"600px",animation:"ecgDraw 2.5s ease-in-out infinite"}}/>
+              <path d="M 0 20 L 40 20 L 50 5 L 65 38 L 85 2 L 105 35 L 115 20 L 220 20" fill="none" stroke={T.accent||"#6074E6"} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{strokeDasharray:"600px",strokeDashoffset:"600px",animation:"ecgDraw 2.5s ease-in-out infinite"}}/>
             </svg>
           </div>
         </div>
@@ -640,7 +640,7 @@ export default function UploadECG() {
             {batchResults.map((r,i) => (
               <button key={i} onClick={()=>{setBatchViewIdx(i); setSelLead(r.data?.lead_list?.[0]||null);}} title={r.name}
                 style={{
-                  padding:"4px 10px", fontSize:10, fontWeight:600, fontFamily:"'DM Mono',monospace",
+                  padding:"4px 10px", fontSize:10, fontWeight:600, fontFamily:"'PT Sans',sans-serif",
                   border:`1.5px solid ${i===batchViewIdx?T.accent:r.error?'#fca5a5':T.cardBorder}`,
                   borderRadius:7, cursor:"pointer", whiteSpace:"nowrap", maxWidth:130,
                   overflow:"hidden", textOverflow:"ellipsis", transition:"all .12s",
@@ -654,11 +654,11 @@ export default function UploadECG() {
           {/* Prev / Next buttons */}
           <div style={{display:"flex",gap:6,flexShrink:0}}>
             <button onClick={()=>{const ni=Math.max(0,batchViewIdx-1);setBatchViewIdx(ni);setSelLead(batchResults[ni]?.data?.lead_list?.[0]||null);}} disabled={batchViewIdx===0}
-              style={{padding:"6px 12px",borderRadius:8,border:`1px solid ${T.cardBorder}`,background:T.inputBg,color:batchViewIdx===0?T.textMuted:T.textPrimary,fontSize:11,fontWeight:700,cursor:batchViewIdx===0?"default":"pointer",fontFamily:"'DM Sans',sans-serif"}}>
+              style={{padding:"6px 12px",borderRadius:8,border:`1px solid ${T.cardBorder}`,background:T.inputBg,color:batchViewIdx===0?T.textMuted:T.textPrimary,fontSize:11,fontWeight:700,cursor:batchViewIdx===0?"default":"pointer",fontFamily:"'PT Sans',sans-serif"}}>
               ← Prev
             </button>
             <button onClick={()=>{const ni=Math.min(batchResults.length-1,batchViewIdx+1);setBatchViewIdx(ni);setSelLead(batchResults[ni]?.data?.lead_list?.[0]||null);}} disabled={batchViewIdx>=batchResults.length-1}
-              style={{padding:"6px 12px",borderRadius:8,border:`1px solid ${T.cardBorder}`,background:T.inputBg,color:batchViewIdx>=batchResults.length-1?T.textMuted:T.textPrimary,fontSize:11,fontWeight:700,cursor:batchViewIdx>=batchResults.length-1?"default":"pointer",fontFamily:"'DM Sans',sans-serif"}}>
+              style={{padding:"6px 12px",borderRadius:8,border:`1px solid ${T.cardBorder}`,background:T.inputBg,color:batchViewIdx>=batchResults.length-1?T.textMuted:T.textPrimary,fontSize:11,fontWeight:700,cursor:batchViewIdx>=batchResults.length-1?"default":"pointer",fontFamily:"'PT Sans',sans-serif"}}>
               Next →
             </button>
           </div>
@@ -675,9 +675,9 @@ export default function UploadECG() {
           </div>
           <svg width="220" height="80" viewBox="0 0 220 80" style={{overflow:"visible",maxWidth:"100%"}}>
             <path d="M 0 40 L 40 40 L 50 15 L 65 75 L 85 5 L 105 65 L 115 40 L 220 40" fill="none" stroke={T.divider||"#e5e7eb"} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M 0 40 L 40 40 L 50 15 L 65 75 L 85 5 L 105 65 L 115 40 L 220 40" fill="none" stroke={T.accent||"#2563eb"} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" style={{strokeDasharray:"600px",strokeDashoffset:"600px",animation:"ecgDraw 2.5s ease-in-out infinite"}}/>
+            <path d="M 0 40 L 40 40 L 50 15 L 65 75 L 85 5 L 105 65 L 115 40 L 220 40" fill="none" stroke={T.accent||"#6074E6"} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" style={{strokeDasharray:"600px",strokeDashoffset:"600px",animation:"ecgDraw 2.5s ease-in-out infinite"}}/>
           </svg>
-          <div style={{fontSize:16,fontWeight:700,color:T.accent||"#2563eb",animation:"ecgFadePulse 1.5s ease-in-out infinite",letterSpacing:0.5}}>
+          <div style={{fontSize:16,fontWeight:700,color:T.accent||"#6074E6",animation:"ecgFadePulse 1.5s ease-in-out infinite",letterSpacing:0.5}}>
             Digitizing 12-Lead ECG (Grid-First Pipeline)...
           </div>
         </div>
@@ -697,7 +697,7 @@ export default function UploadECG() {
               ...(isBatchMode ? [{label:"Batch", val:`${batchViewIdx+1}/${batchResults.length}`}] : []),
             ].map(s=>(
               <div key={s.label} style={statCard}>
-                <div style={{fontSize:20,fontWeight:700,color:T.accent,fontFamily:"'DM Mono',monospace"}}>{s.val}</div>
+                <div style={{fontSize:20,fontWeight:700,color:T.accent,fontFamily:"'PT Sans',sans-serif"}}>{s.val}</div>
                 <div style={{fontSize:10,color:T.textMuted,fontWeight:600,letterSpacing:.8,textTransform:"uppercase",marginTop:3}}>{s.label}</div>
               </div>
             ))}
@@ -734,7 +734,7 @@ export default function UploadECG() {
                   <span style={{width:10,height:10,borderRadius:"50%",background:"#ff5f57",display:"inline-block"}}/>
                   <span style={{width:10,height:10,borderRadius:"50%",background:"#febc2e",display:"inline-block"}}/>
                   <span style={{width:10,height:10,borderRadius:"50%",background:"#28c840",display:"inline-block"}}/>
-                  <span style={{marginLeft:8,fontSize:12,color:T.textMuted,fontFamily:"'DM Mono',monospace",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{activeFile?.name}</span>
+                  <span style={{marginLeft:8,fontSize:12,color:T.textMuted,fontFamily:"'PT Sans',sans-serif",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{activeFile?.name}</span>
                 </div>
                 <img src={activePreview} alt="Original ECG" style={{width:"100%",display:"block",objectFit:"contain",background:"#fff",padding:12,maxHeight:720,boxSizing:"border-box"}}/>
               </div>
@@ -747,7 +747,7 @@ export default function UploadECG() {
               <div style={{fontSize:11,fontWeight:700,color:T.textMuted,letterSpacing:1,textTransform:"uppercase",marginBottom:16,display:"flex",alignItems:"center",gap:10}}>
                 Step 1 — Roboflow Grid Detection <div style={{flex:1,height:1,background:T.headingLine}}/>
                 {activeResult.grid_bbox && (
-                  <span style={{fontSize:10,color:T.accent,fontFamily:"'DM Mono',monospace",background:`${T.accent}12`,padding:"3px 8px",borderRadius:6}}>
+                  <span style={{fontSize:10,color:T.accent,fontFamily:"'PT Sans',sans-serif",background:`${T.accent}12`,padding:"3px 8px",borderRadius:6}}>
                     bbox: [{activeResult.grid_bbox.join(", ")}]
                   </span>
                 )}
@@ -814,8 +814,8 @@ export default function UploadECG() {
               </div>
               <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(265px,1fr))",gap:12}}>
                 {ALL13.filter(l=>activeResult.lead_list?.includes(l)).map(l=>(
-                  <div key={l} style={{background:"#0d0d1a",borderRadius:12,overflow:"hidden",border:"1px solid #1e1e3a"}}>
-                    <div style={{padding:"7px 12px",fontSize:11,fontWeight:700,color:"#00ffcc",fontFamily:"'DM Mono',monospace",letterSpacing:1,background:"rgba(0,255,204,.05)",borderBottom:"1px solid #1e1e3a"}}>Lead {l}</div>
+                  <div key={l} style={{background:"#091650",borderRadius:12,overflow:"hidden",border:"1px solid #2A3A85"}}>
+                    <div style={{padding:"7px 12px",fontSize:11,fontWeight:700,color:"#A5B0F2",fontFamily:"'PT Sans',sans-serif",letterSpacing:1,background:"rgba(165,176,242,.05)",borderBottom:"1px solid #2A3A85"}}>Lead {l}</div>
                     <OverlaySpark data={activeResult.signals?.[l]||[]}/>
                   </div>
                 ))}
@@ -842,10 +842,10 @@ export default function UploadECG() {
                     <div key={lead} onClick={()=>setSelLead(sel?null:lead)} style={{background:sel?`${T.accent}0e`:T.cardBg,border:`1.5px solid ${sel?T.accent:T.cardBorder}`,borderRadius:13,padding:"14px 15px",cursor:"pointer",transition:"all .16s",boxShadow:sel?`0 4px 16px ${T.accent}22`:T.cardShadow}}>
                       <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start"}}>
                         <div>
-                          <div style={{fontSize:15,fontWeight:700,fontFamily:"'DM Mono',monospace",color}}>{lead}</div>
+                          <div style={{fontSize:15,fontWeight:700,fontFamily:"'PT Sans',sans-serif",color}}>{lead}</div>
                           <div style={{fontSize:10,color:T.textMuted,marginTop:1}}>{sig.length.toLocaleString()} samples</div>
                         </div>
-                        <div style={{fontSize:10,color:T.textMuted,lineHeight:1.9,fontFamily:"'DM Mono',monospace",textAlign:"right"}}>
+                        <div style={{fontSize:10,color:T.textMuted,lineHeight:1.9,fontFamily:"'PT Sans',sans-serif",textAlign:"right"}}>
                           <div>↑ {mx} mV</div><div>μ {mu}</div><div>↓ {mn} mV</div>
                         </div>
                       </div>
@@ -872,7 +872,7 @@ export default function UploadECG() {
             <div style={{animation:"slideIn .2s ease"}}>
               <div style={{fontSize:11,fontWeight:700,color:T.textMuted,letterSpacing:1,textTransform:"uppercase",marginBottom:16,display:"flex",alignItems:"center",gap:10}}>
                 Output Image — Full 12-Lead ECG
-                {isBatchMode && <span style={{fontSize:10,color:T.accent,fontFamily:"'DM Mono',monospace",background:`${T.accent}12`,padding:"3px 8px",borderRadius:6}}>{activeFile?.name}</span>}
+                {isBatchMode && <span style={{fontSize:10,color:T.accent,fontFamily:"'PT Sans',sans-serif",background:`${T.accent}12`,padding:"3px 8px",borderRadius:6}}>{activeFile?.name}</span>}
                 <div style={{flex:1,height:1,background:T.headingLine}}/>
                 <button onClick={handleDownloadPDF} disabled={isPdfGenerating} style={{padding:"7px 14px",background:isPdfGenerating?"#9ca3af":T.accent,color:"#fff",border:"none",borderRadius:8,fontSize:11,fontWeight:700,cursor:isPdfGenerating?"wait":"pointer",display:"flex",alignItems:"center",gap:6,boxShadow:isPdfGenerating?"none":`0 2px 10px ${T.accent}33`,transition:"all 0.2s"}}>
                   <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -885,7 +885,7 @@ export default function UploadECG() {
               <div style={{display:"flex",gap:20,marginTop:10,flexWrap:"wrap"}}>
                 {["Row 1: I → aVR → V1 → V4","Row 2: II → aVL → V2 → V5","Row 3: III → aVF → V3 → V6","Row 4: Lead II rhythm strip"].map(tx=>{
                   const [l,...rest]=tx.split(": ");
-                  return <span key={tx} style={{fontSize:11,color:T.textMuted,fontFamily:"'DM Mono',monospace"}}>{l}: <b style={{color:T.textSecondary}}>{rest.join(": ")}</b></span>;
+                  return <span key={tx} style={{fontSize:11,color:T.textMuted,fontFamily:"'PT Sans',sans-serif"}}>{l}: <b style={{color:T.textSecondary}}>{rest.join(": ")}</b></span>;
                 })}
               </div>
             </div>
@@ -900,7 +900,7 @@ export default function UploadECG() {
               <div style={{marginTop:8,maxHeight:160,overflowY:"auto"}}>
                 {batchErrors.map((e,i)=>(
                   <div key={i} style={{padding:"4px 0",borderBottom:`1px solid ${T.divider}`,fontSize:11,color:T.textMuted}}>
-                    <span style={{color:"#ef4444",fontFamily:"'DM Mono',monospace"}}>{e.name}:</span> {e.error}
+                    <span style={{color:"#ef4444",fontFamily:"'PT Sans',sans-serif"}}>{e.name}:</span> {e.error}
                   </div>
                 ))}
               </div>
@@ -1007,9 +1007,9 @@ function drawMedicalECGToCtx(ctx, W, H, signals, leadList, recordId) {
 
   ctx.fillStyle="#fce8e8"; ctx.fillRect(0,0,W,H);
   ctx.fillStyle="#fff8f8"; ctx.fillRect(0,0,W,MT-2);
-  ctx.fillStyle="#888"; ctx.font=`${Math.round(W*.010)}px monospace`;
+  ctx.fillStyle="#888"; ctx.font=`${Math.round(W*.010)}px 'PT Sans',sans-serif`;
   ctx.textAlign="center"; ctx.fillText("Samples",W/2,15);
-  ctx.fillStyle="#1f2937"; ctx.font=`bold ${Math.round(W*.015)}px sans-serif`;
+  ctx.fillStyle="#1f2937"; ctx.font=`bold ${Math.round(W*.015)}px 'PT Sans',sans-serif`;
   ctx.fillText(`Medical Grid ECG | Record: ${recordId||"—"}`,W/2,MT-11);
 
   function grid(x,y,w,h){
@@ -1051,16 +1051,16 @@ function drawMedicalECGToCtx(ctx, W, H, signals, leadList, recordId) {
     if(!isR){
       const sw=rw/4;
       ROWS[ri].labels.forEach((lbl,ci)=>{
-        ctx.fillStyle="#111"; ctx.font=`bold ${Math.round(W*.012)}px sans-serif`;
+        ctx.fillStyle="#111"; ctx.font=`bold ${Math.round(W*.012)}px 'PT Sans',sans-serif`;
         ctx.textAlign="left"; ctx.fillText(lbl,rx+ci*sw+6,ry+15);
         if(ci>0){ctx.strokeStyle="#111";ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(rx+ci*sw,ry);ctx.lineTo(rx+ci*sw,ry+rh);ctx.stroke();}
       });
     } else {
-      ctx.fillStyle="#111"; ctx.font=`bold ${Math.round(W*.012)}px sans-serif`;
+      ctx.fillStyle="#111"; ctx.font=`bold ${Math.round(W*.012)}px 'PT Sans',sans-serif`;
       ctx.textAlign="left"; ctx.fillText(ROWS[ri].labels[0],rx+6,ry+15);
     }
   }
   ctx.strokeStyle="#ccc"; ctx.lineWidth=1; ctx.strokeRect(ML,MT,PW,PH);
-  ctx.fillStyle="#888"; ctx.font=`${Math.round(W*.009)}px monospace`;
+  ctx.fillStyle="#888"; ctx.font=`${Math.round(W*.009)}px 'PT Sans',sans-serif`;
   ctx.textAlign="right"; ctx.fillText("25 mm/s  ·  10 mm/mV",W-MR-4,H-4);
 }
