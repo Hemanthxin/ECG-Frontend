@@ -4,18 +4,12 @@ import { useTheme }    from '../pages/Themecontext';
 import { useLanguage } from '../context/LanguageContext';
 import { useResponsive } from '../hooks/useresponsive';
 
-// ── VERCEL FIX: Ensure your 'assets' folder is inside the 'public' folder! ──
-// Example: public/assets/image.png
-const LEADERSHIP = [
-  { id:'director', name:'DR. USHA MANJUNATH',  role:'Professor & Director, IIHMR Bangalore',           src:'/assets/Screenshot%202026-03-19%20220050.png', bio:'Professor with 25+ years of experience. Leads the IIHMR institute and its AI healthcare initiatives.', email:'director@ihmr.ai', tags:['Healthcare Management','AI Research','Leadership'] },
-  { id:'admire',   name:'DR. AKASH PRABHUNE',  role:'Assistant Professor & Lead ADMIRE, IIHMR Bangalore',  src:'/assets/Screenshot 2026-03-24 155953.png', bio:'Lead of AI-driven Medical Research (ADMIRE) program. Spearheads cross-disciplinary projects combining cardiology, data science, and clinical outcomes.', email:'admire@ihmr.ai', tags:['ADMIRE Lead','Clinical AI','Dentist'] },
-];
-
+// Photos live in public/assets. Team portraits are background-removed onto white so they match.
 const TEAM = [
-  { id:'rk', name:'MR. VINAY R SRIHARI',  role:'Assistant Professor, IIHMR Bangalore', src:'/assets/Screenshot 2026-03-24 160050.png',                               bio:'Expert in health management research and AI-driven medical solutions.', tags:['Health Management','Research','AI'] },
+  { id:'rk', name:'MR. VINAY R SRIHARI',  role:'Assistant Professor, IIHMR Bangalore', src:'/assets/vinay-white.png', bio:'Expert in health management research and AI-driven medical solutions.', tags:['Health Management','Research','AI'] },
   { id:'ar', name:'MS. GNANASIRI',        role:'Data Scientist, IIHMR Bangalore', src:'/assets/WhatsApp Image 2026-03-24 at 3.48.08 PM.jpeg',   bio:'Built the nnUNet-Based ECG digitization pipeline.', tags:['nnUNet','Research','Healthcare AI'] },
-  { id:'hr', name:'MS. AKILA',    role:'Data Scientist, IIHMR Bangalore', src:'/assets/Akila.png',        bio:'Built the nnUNet-Based ECG digitization pipeline.',    tags:['PyTorch','YOLO','Signal Processing'] },
-  { id:'ps', name:'MR. HEMANTH B',        role:'Data Scientist, IIHMR Bangalore', src:'/assets/1000136526.jpg',                          bio:'Built the YOLO-based ECG digitization pipeline.', tags:['ECG Digitization','YOLO','Signal Processing'] },
+  { id:'hr', name:'MS. AKILA',    role:'Data Scientist, IIHMR Bangalore', src:'/assets/akila-white.png', bio:'Built the nnUNet-Based ECG digitization pipeline.',    tags:['PyTorch','YOLO','Signal Processing'] },
+  { id:'ps', name:'MR. HEMANTH B',        role:'Data Scientist, IIHMR Bangalore', src:'/assets/hemanth-white.png', bio:'Built the YOLO-based ECG digitization pipeline.', tags:['ECG Digitization','YOLO','Signal Processing'] },
 ];
 
 const PAPERS = [
@@ -69,14 +63,13 @@ function PaperModal({ paper, T, onClose, t }) {
   );
 }
 
-function PersonPhoto({ src, name, size, radius }) {
+/** Equal square portrait, cropped from the top so faces are not cut. Initials show if the file is missing. */
+function PersonPhoto({ src, name, T }) {
+  const initials = name.split(/\s+/).map(w => w.replace(/[^A-Za-z]/g, '')).filter(w => w && !/^(MR|MS|MRS|DR)$/i.test(w)).map(w => w[0]).slice(0, 2).join('').toUpperCase();
   return (
-    <div 
-      style={{ width:size, height:size, borderRadius:radius, overflow:'hidden', flexShrink:0, border:'4px solid rgba(96,116,230,0.2)', boxShadow:'0 6px 24px rgba(0,0,0,0.14)', transition:'all 0.3s ease', cursor:'pointer' }}
-      onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.05) rotate(1deg)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.25)'; e.currentTarget.style.borderColor = 'rgba(96,116,230,0.5)'; }}
-      onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1) rotate(0deg)'; e.currentTarget.style.boxShadow = '0 6px 24px rgba(0,0,0,0.14)'; e.currentTarget.style.borderColor = 'rgba(96,116,230,0.2)'; }}
-    >
-      <img src={src} alt={name} onError={(e) => { e.target.onerror = null; e.target.style.display = 'none'; e.target.parentNode.style.background = '#e2e8f0'; }} style={{ width:'100%', height:'100%', objectFit:'cover', display:'block', transition:'transform 0.3s ease' }}/>
+    <div style={{ position:'relative', width:'100%', aspectRatio:'1 / 1', overflow:'hidden', borderRadius:12, border:`1px solid ${T.cardBorder}`, background:'#fff', display:'grid', placeItems:'center', color:'#626262', fontSize:28, fontWeight:600 }}>
+      <span aria-hidden="true">{initials}</span>
+      <img src={src} alt={name} onError={(e) => { e.target.style.display = 'none'; }} style={{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover', objectPosition:'center top', display:'block' }}/>
     </div>
   );
 }
@@ -171,37 +164,6 @@ export default function AboutUs() {
         ))}
       </div>
 
-      {/* Leadership */}
-      <div style={{ marginBottom:28 }}>
-        <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:18 }}>
-          <h2 style={{ fontSize:14, fontWeight:700, color:T.textPrimary }}>{t('about_leadership')}</h2>
-          <div style={{ flex:1, height:1, background:T.divider }}/>
-        </div>
-        <div style={{ display:'grid', gridTemplateColumns: isMobile || isTablet ? '1fr' : '1fr 1fr', gap:18 }}>
-          {LEADERSHIP.map(person=>(
-            <div key={person.id} 
-              style={{ ...card, padding:24, display:'flex', flexDirection: isMobile ? 'column' : 'row', gap:22, alignItems: isMobile ? 'center' : 'flex-start', textAlign: isMobile ? 'center' : 'left' }}
-              onMouseEnter={e=>{ e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = `0 12px 30px rgba(0,0,0,0.08)`; e.currentTarget.style.borderColor = T.accent; }}
-              onMouseLeave={e=>{ e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = T.cardShadow; e.currentTarget.style.borderColor = T.cardBorder; }}
-            >
-              <PersonPhoto src={person.src} name={person.name} size={isMobile ? 160 : 220} radius={20}/>
-              <div style={{ flex:1, minWidth:0 }}>
-                <h3 style={{ fontSize:16, fontWeight:700, color:T.textPrimary, marginBottom:3 }}>{person.name}</h3>
-                <div style={{ display:'inline-block', fontSize:11, fontWeight:700, color:T.accentText, background:T.accent, padding:'2px 10px', borderRadius:20, marginBottom:10 }}>{person.role}</div>
-                <p style={{ fontSize:12.5, color:T.textSecondary, lineHeight:1.7, marginBottom:12 }}>{person.bio}</p>
-                <a href={`mailto:${person.email}`} style={{ display:'inline-flex', alignItems:'center', justifyContent: isMobile ? 'center' : 'flex-start', gap:6, marginBottom:12, textDecoration:'none', cursor:'pointer' }}>
-                  <Mail size={11} color={T.accent}/>
-                  <span style={{ fontSize:11, color:T.textMuted, transition:'color 0.2s' }} onMouseEnter={e => e.currentTarget.style.color = T.accent} onMouseLeave={e => e.currentTarget.style.color = T.textMuted}>{person.email}</span>
-                </a>
-                <div style={{ display:'flex', flexWrap:'wrap', justifyContent: isMobile ? 'center' : 'flex-start', gap:5 }}>
-                  {person.tags.map(tag=><span key={tag} style={{ fontSize:10, fontWeight:500, padding:'3px 9px', borderRadius:20, background:`${T.accent}14`, color:T.accent, border:`1px solid ${T.accent}33`, cursor:'default', transition:'all 0.2s' }} onMouseEnter={e => {e.currentTarget.style.background=T.accent; e.currentTarget.style.color=T.accentText;}} onMouseLeave={e => {e.currentTarget.style.background=`${T.accent}14`; e.currentTarget.style.color=T.accent;}}>{tag}</span>)}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
       {/* Team */}
       <div style={{ marginBottom:28 }}>
         <div style={{ display:'flex', alignItems:'center', gap:10, marginBottom:18 }}>
@@ -215,7 +177,7 @@ export default function AboutUs() {
               onMouseEnter={e=>{ e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = `0 12px 30px rgba(0,0,0,0.08)`; e.currentTarget.style.borderColor = T.accent; }}
               onMouseLeave={e=>{ e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = T.cardShadow; e.currentTarget.style.borderColor = T.cardBorder; }}
             >
-              <PersonPhoto src={member.src} name={member.name} size={isMobile ? 180 : 240} radius={16}/>
+              <PersonPhoto src={member.src} name={member.name} T={T}/>
               <div style={{ marginTop:16, width:'100%' }}>
                 <div style={{ fontSize:14, fontWeight:700, color:T.textPrimary, marginBottom:3 }}>{member.name}</div>
                 <div style={{ fontSize:11, fontWeight:700, color:T.accent, marginBottom:10 }}>{member.role}</div>
