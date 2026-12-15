@@ -156,6 +156,13 @@ export default function LoginSignup() {
             <div className="absolute top-1/2 right-0 w-32 h-32 rounded-full bg-blue-400/20"/>
 
             <div className="relative z-10 mb-6 md:mb-0">
+              {/* Black artwork on transparent, inverted to white for the navy panel. */}
+              <img
+                src="/cropped-cropped-IIHMR-Logo-03.png"
+                alt="IIHMR Bangalore - Institute of Health Management Research"
+                style={{ width: '100%', maxWidth: 210, height: 'auto', objectFit: 'contain', display: 'block', filter: 'invert(1) brightness(1.7)' }}
+                className="mb-5 md:mb-8"
+              />
               <div className="flex items-center gap-3 mb-6 md:mb-10">
                 <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
                   <Heart size={20} className="text-white"/>
